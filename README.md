@@ -14,6 +14,16 @@ TiaDark is a small overlay program. It reads the TIA Portal window, recolors it 
 - Win+F12 switches the theme on and off; a moon button in the TIA title bar does the same
 - Optional start with Windows
 
+## What it does on your PC
+
+- Reads the picture of the TIA Portal windows (like a screenshot) and draws the dark version in its own window on top. Mouse and keyboard go straight to TIA.
+- Does not change TIA Portal, its installed files, its settings or your projects, and does not need administrator rights.
+- No network access: nothing is downloaded or sent anywhere.
+- Writes only: its own files in the install folder, an error log `TiaDark.log` next to the program, and the value `TiaDark` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` if you turn on "Start with Windows".
+- Uninstall from Windows Settings > Apps, or run `Uninstall.exe /U`.
+
+The full source is in `src\`; you can build the program yourself (see Build).
+
 ## Install
 
 Download `TiaDark_Setup.exe` from the Releases page and run it. It installs per user (no administrator rights) into `%LOCALAPPDATA%\Programs\TiaDark`.
