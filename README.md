@@ -4,9 +4,13 @@ A dark theme for Siemens TIA Portal V21 on Windows.
 
 TiaDark is a small overlay program. It reads the TIA Portal window, recolors it dark and shows the result on top. Old-style icons are replaced by one modern icon set. TIA Portal itself, its installed files, settings and projects are not changed.
 
-| Before (TIA Portal V21) | After (with TiaDark) |
-|---|---|
-| ![Before](docs/before.png) | ![After](docs/after.png) |
+**With TiaDark:**
+
+![TIA Portal V21 with TiaDark](docs/after.png)
+
+**The same view without TiaDark:**
+
+![TIA Portal V21 without TiaDark](docs/before.png)
 
 ## Features
 
