@@ -4,6 +4,10 @@ A dark theme for Siemens TIA Portal V21 on Windows.
 
 TiaDark is a small overlay program. It reads the TIA Portal window, recolors it dark and shows the result on top. Old-style icons are replaced by one modern icon set. TIA Portal itself, its installed files, settings and projects are not changed.
 
+| Before (TIA Portal V21) | After (with TiaDark) |
+|---|---|
+| ![Before](docs/before.png) | ![After](docs/after.png) |
+
 ## Features
 
 - Dark editors, trees, tables, menus and dialogs, with pure white text
@@ -13,6 +17,13 @@ TiaDark is a small overlay program. It reads the TIA Portal window, recolors it 
 - Display scaling 100, 125, 150, 175 and 200 %, also when the scale changes while TIA runs or TIA sits on a monitor with another scale
 - Win+F12 switches the theme on and off; a moon button in the TIA title bar does the same
 - Optional start with Windows
+
+## How it works
+
+1. TiaDark finds the TIA Portal windows and takes a picture of them about every 10 to 30 ms, more often right after mouse or keyboard input.
+2. Each picture is recolored: light panels become navy, text becomes white, lines and selections get calm dark colors. Things whose colors carry meaning (HMI screens, color samples, device pictures, status colors) are left as they are.
+3. Old icons are recognized by a few sample points of color and shape and redrawn in one modern style. The new icons are drawn in code; no Siemens images are stored.
+4. The result is shown in a click-through window exactly over TIA. Only the parts that changed are redrawn, usually within 10 to 30 ms.
 
 ## What it does on your PC
 
@@ -42,11 +53,23 @@ build.cmd
 
 The output goes to `bin\`.
 
-## Limits
+## Tested on
 
-- Tested with TIA Portal V21 only.
-- Scroll bars and the zoom box inside an HMI screen editor stay light.
-- Safety online functions, real hardware and firmware updates were not tested.
+- TIA Portal V21 with English user interface, Windows 11 (24H2) in a Hyper-V virtual machine, one monitor.
+- Display scaling 100, 125, 150, 175 and 200 %, including changing the scale while TIA runs.
+- Offline and online with S7-PLCSIM Advanced: LAD, FBD, SCL, STL, GRAPH and CEM blocks, data blocks, watch and force tables, device and network view, diagnostics, traces, HMI editors, Safety pages, most menus and dialogs.
+
+## Not tested and known weak spots
+
+- Other TIA Portal versions, other TIA user interface languages, Windows 10.
+- A real PLC and real hardware; Safety online functions, firmware update, factory reset, executed forcing.
+- Two physical monitors with different scales (only simulated by changing the scale while TIA runs); scales other than the five above.
+- Icons TiaDark does not know stay in their original style. The same goes for icons cut off at the left or right edge of a list.
+- Scroll bars and the zoom box inside an HMI screen editor stay light (that part is drawn by a browser).
+- It costs some PC power: about 10 % of one CPU core at rest and 300 to 450 MB of memory.
+- Screen recorders and screen sharing see the dark picture; TIA itself is unchanged underneath.
+
+If something looks wrong, Win+F12 shows the original TIA at once. Bug reports with a screenshot are welcome as GitHub issues.
 
 ## Disclaimer
 
